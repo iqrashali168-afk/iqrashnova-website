@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iqrashnova — Cold Outreach, Engineered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0A0A0A;
+    --white:#FFFFFF;
+    --paper:#FAFAF9;
+    --gray-600:#6B6B6B;
+    --gray-300:#D6D6D4;
+    --hair:rgba(10,10,10,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--white);
+    color:var(--black);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gray-600);
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .logo{font-family:'Fraunces', serif; font-size:19px; font-weight:600; letter-spacing:-0.02em;}
+  .logo span{font-style:italic; font-weight:400; color:var(--gray-600);}
+  .nav-links{display:none; gap:32px; font-size:14px;}
+  .nav-links a{color:var(--black); text-decoration:none; opacity:0.65; transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-size:13px; font-family:'JetBrains Mono', monospace; letter-spacing:0.04em;
+    padding:9px 18px; background:var(--black); color:var(--white); border-radius:2px;
+    text-decoration:none; white-space:nowrap;
+  }
+  @media(min-width:860px){ .nav-links{display:flex;} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 64px; position:relative;}
+  .hero-grid{display:grid; gap:40px;}
+  @media(min-width:960px){ .hero-grid{grid-template-columns:1.15fr 0.85fr; align-items:end;} }
+  .hero h1{
+    font-size:clamp(38px, 6.4vw, 74px);
+    line-height:0.98;
+    margin-top:18px;
+  }
+  .hero h1 em{font-style:italic; font-weight:300; color:var(--gray-600);}
+  .hero p.lede{
+    margin-top:26px; max-width:480px; font-size:16px; line-height:1.65; color:var(--gray-600);
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--black); color:var(--white); padding:14px 26px; text-decoration:none;
+    font-size:14px; border-radius:2px; font-family:'JetBrains Mono', monospace; letter-spacing:0.03em;
+  }
+  .btn-ghost{
+    border:1px solid var(--hair); color:var(--black); padding:14px 26px; text-decoration:none;
+    font-size:14px; border-radius:2px; font-family:'JetBrains Mono', monospace; letter-spacing:0.03em;
+  }
+
+  /* ---------- Signature element: the live sending ledger ---------- */
+  .ledger{
+    border:1px solid var(--hair);
+    background:var(--black);
+    color:var(--white);
+    border-radius:3px;
+    overflow:hidden;
+    align-self:end;
+  }
+  .ledger-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 20px; border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  .ledger-head .dot{width:6px; height:6px; border-radius:50%; background:#fff; display:inline-block; margin-right:8px; animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.25;}}
+  .ledger-body{height:230px; overflow:hidden; position:relative;}
+  .ledger-row{
+    display:flex; justify-content:space-between; padding:11px 20px;
+    border-bottom:1px solid rgba(255,255,255,0.07);
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:rgba(255,255,255,0.75);
+  }
+  .ledger-row .status{color:#fff;}
+  .ledger-scroll{animation:scrollUp 14s linear infinite;}
+  @keyframes scrollUp{ 0%{transform:translateY(0);} 100%{transform:translateY(-50%);} }
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:620px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px, 3.6vw, 42px); margin-top:14px;}
+  .rule{height:1px; background:var(--hair); width:100%;}
+
+  .grid-3{display:grid; gap:1px; background:var(--hair); border:1px solid var(--hair); margin-top:8px;}
+  @media(min-width:760px){ .grid-3{grid-template-columns:repeat(3,1fr);} }
+  .card{background:var(--white); padding:36px 30px;}
+  .card .index{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--gray-600);}
+  .card h3{font-size:20px; margin-top:16px;}
+  .card p{font-size:14px; color:var(--gray-600); line-height:1.6; margin-top:10px;}
+
+  .stats-strip{
+    display:grid; gap:1px; background:var(--hair); border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+  }
+  @media(min-width:760px){ .stats-strip{grid-template-columns:repeat(4,1fr);} }
+  .stat{background:var(--paper); padding:34px 28px;}
+  .stat .num{font-family:'Fraunces', serif; font-size:40px; font-weight:500;}
+  .stat .label{margin-top:6px;}
+
+  footer{border-top:1px solid var(--hair); padding:48px 0; }
+  .footer-inner{display:flex; flex-direction:column; gap:18px;}
+  @media(min-width:760px){ .footer-inner{flex-direction:row; justify-content:space-between; align-items:center;} }
+  .footer-inner .small{font-size:13px; color:var(--gray-600);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">iqrashnova<span>.io</span></div>
+    <div class="nav-links">
+      <a href="#method">Method</a>
+      <a href="#warmup">Warmup</a>
+      <a href="#unibox">Unibox</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <a class="nav-cta" href="#start">Start sending →</a>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Cold outreach infrastructure</span>
+      <h1>Every inbox,<br><em>working in concert.</em></h1>
+      <p class="lede">
+        iqrashnova rotates 50+ sender accounts, warms every domain in a live peer
+        pool, and stops the moment a lead replies — so your outreach reads as
+        correspondence, not campaigns.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#start">Start sending</a>
+        <a class="btn-ghost" href="#method">See the architecture</a>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-head">
+        <span class="eyebrow" style="color:rgba(255,255,255,0.6)"><span class="dot"></span>Live sending ledger</span>
+        <span class="eyebrow" style="color:rgba(255,255,255,0.4)">50 accounts</span>
+      </div>
+      <div class="ledger-body">
+        <div class="ledger-scroll">
+          <div class="ledger-row"><span>hello@iqrashnova.io → dental clinic</span><span class="status">delivered</span></div>
+          <div class="ledger-row"><span>team@northgate.co → med spa lead</span><span class="status">opened</span></div>
+          <div class="ledger-row"><span>outreach@harbor.io → gym franchise</span><span class="status">delivered</span></div>
+          <div class="ledger-row"><span>hi@studio-nine.co → detailing shop</span><span class="status">replied</span></div>
+          <div class="ledger-row"><span>contact@lumenwork.io → pet grooming</span><span class="status">delivered</span></div>
+          <div class="ledger-row"><span>hello@iqrashnova.io → dental clinic</span><span class="status">delivered</span></div>
+          <div class="ledger-row"><span>team@northgate.co → med spa lead</span><span class="status">opened</span></div>
+          <div class="ledger-row"><span>outreach@harbor.io → gym franchise</span><span class="status">delivered</span></div>
+          <div class="ledger-row"><span>hi@studio-nine.co → detailing shop</span><span class="status">replied</span></div>
+          <div class="ledger-row"><span>contact@lumenwork.io → pet grooming</span><span class="status">delivered</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container"><div class="rule"></div></div>
+
+<section id="method">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The method</span>
+      <h2>Built to protect the sender,<br>not just fill the queue.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="index">01</div>
+        <h3>Weighted rotation</h3>
+        <p>Sends are distributed across every connected mailbox by warmup score and remaining daily quota — never a predictable round-robin.</p>
+      </div>
+      <div class="card">
+        <div class="index">02</div>
+        <h3>Instant reply stop</h3>
+        <p>The moment a lead replies, the sequence halts across every step. No account ever emails someone who already answered.</p>
+      </div>
+      <div class="card">
+        <div class="index">03</div>
+        <h3>Threaded continuity</h3>
+        <p>Follow-ups stay pinned to the same sender and thread, so a five-step sequence still reads like one conversation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat container"><div class="num">50+</div><div class="label eyebrow">Rotating senders</div></div>
+  <div class="stat"><div class="num">99.1%</div><div class="label eyebrow">Inbox placement</div></div>
+  <div class="stat"><div class="num">0.03%</div><div class="label eyebrow">Complaint rate</div></div>
+  <div class="stat"><div class="num">24/7</div><div class="label eyebrow">Warmup pool activity</div></div>
+</div>
+
+<section id="warmup">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Warmup pool</span>
+      <h2>Domains earn trust the same<br>way people do — slowly.</h2>
+      <p style="margin-top:16px; color:var(--gray-600); font-size:14px; line-height:1.6; max-width:540px;">
+        Every connected mailbox joins a shared warmup network: peer accounts
+        exchange varied, AI-written mail, rescue it from spam, read it, and
+        reply — building a real, diverse correspondence graph before a
+        campaign ever goes out.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="logo" style="font-size:16px;">iqrashnova<span>.io</span></div>
+    <span class="small">Built for outreach that reads like it was written by someone.</span>
+  </div>
+</footer>
+
+</body>
+</html>
